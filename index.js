@@ -1783,3 +1783,5 @@ process.on("SIGTERM", async () => {
   await client.close();
   process.exit(0);
 });
+
+if (process.env.RENDER_EXTERNAL_URL) setInterval(() => fetch(process.env.RENDER_EXTERNAL_URL).catch(() => {}), 9 * 60 * 1000);
